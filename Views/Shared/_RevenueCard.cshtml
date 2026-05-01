@@ -1,0 +1,13 @@
+﻿@model IEnumerable<ProductMvcApp.Models.Product>
+
+<div class="card revenue-card">
+    <h3>💰 Revenue</h3>
+    @foreach (var item in Model)
+    {
+        <p>@item.Name</p>
+        <h1>₹ @item.Id</h1>
+
+        <p>  @item.Name</p>
+        <p>  @item.Price</p>
+    }
+</div>

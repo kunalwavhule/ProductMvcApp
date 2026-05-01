@@ -1,0 +1,77 @@
+﻿@model List<ProductMvcApp.Models.Product>
+
+<h2 style="margin-bottom:15px;">Products</h2>
+
+<a href="/Products/Create" class="btn btn-primary" style="margin-bottom:10px;">
+    + Add Product
+</a>
+
+<table class="table table-striped table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th style="width:180px;">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>₹@item.Price</td>
+                <td>
+                    <a class="btn btn-sm btn-warning"
+                       href="/Products/Edit/@item.Id">
+                        Edit
+                    </a>
+
+                    <a class="btn btn-sm btn-danger"
+                       href="/Products/Delete/@item.Id"
+                       onclick="return confirm('Are you sure you want to delete @item.Name?');">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- PAGINATION -->
+<div style="margin-top:15px; text-align:center;">
+
+    @if (ViewBag.CurrentPage > 1)
+    {
+        <a class="btn btn-outline-primary btn-sm"
+           href="/Products/Index?page=@(ViewBag.CurrentPage - 1)">
+            Prev
+        </a>
+    }
+
+    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+    {
+        if (i == ViewBag.CurrentPage)
+        {
+            <span class="btn btn-primary btn-sm" style="margin:2px;">
+                @i
+            </span>
+        }
+        else
+        {
+            <a class="btn btn-outline-secondary btn-sm" style="margin:2px;"
+               href="/Products/Index?page=@i">
+                @i
+            </a>
+        }
+    }
+
+    @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+    {
+        <a class="btn btn-outline-primary btn-sm"
+           href="/Products/Index?page=@(ViewBag.CurrentPage + 1)">
+            Next
+        </a>
+    }
+
+</div>
